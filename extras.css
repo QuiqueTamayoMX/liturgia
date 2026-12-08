@@ -48,3 +48,10 @@
 .ab-src div{font-size:.92rem;line-height:1.5;color:var(--muted)}
 .ab-src p{margin:.4rem 0}
 .ab-copy{margin:1rem 0 0;text-align:center;font-size:.72rem;font-style:italic;color:var(--muted);opacity:.6}
+
+/* Botón de ayuda: medallón circular de 44 px con doble aro dorado. */
+.fold-toggle.como-usar-mini{width:2.75rem;min-width:2.75rem;height:2.75rem;padding:0;border-radius:50%;justify-content:center;font:700 1.35rem/1 var(--reader-font);color:var(--accent);background:var(--paper);border:1px solid var(--gold);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px color-mix(in srgb,var(--gold) 60%,transparent);transition:background .15s,color .15s,transform .1s}
+.fold-toggle.como-usar-mini:active{transform:scale(.94)}
+.fold-toggle.como-usar-mini[aria-expanded="true"]{background:var(--accent);color:var(--paper);box-shadow:inset 0 0 0 3px var(--accent),inset 0 0 0 4px color-mix(in srgb,var(--paper) 55%,transparent)}
+.fold-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.fold-toggle.como-usar-mini{transition:none}}
