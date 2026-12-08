@@ -52,7 +52,7 @@
     if(!deferred||$('#installDialog'))return;
     const d=document.createElement('dialog');
     d.id='installDialog';d.setAttribute('aria-labelledby','installTitle');
-    d.innerHTML='<img src="icons/icon-192.png" alt="" width="72" height="72"><h2 id="installTitle">Instalar Liturgia</h2><p>Ábrela desde tu pantalla de inicio, a pantalla completa y con los textos de hoy ya guardados para leer sin conexión.</p><div class="install-actions"><button type="button" data-act="later">Ahora no</button><button type="button" data-act="go" class="primary">Instalar</button></div>';
+    d.innerHTML='<img src="icons/icon-192.png" alt="" width="72" height="72"><h2 id="installTitle">Instalar Liturgiapp</h2><p>Ábrela desde tu pantalla de inicio, a pantalla completa y con los textos de hoy ya guardados para leer sin conexión.</p><div class="install-actions"><button type="button" data-act="later">Ahora no</button><button type="button" data-act="go" class="primary">Instalar</button></div>';
     document.body.appendChild(d);
     d.addEventListener('click',async e=>{
       const act=e.target.dataset&&e.target.dataset.act;

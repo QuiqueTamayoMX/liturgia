@@ -1,10 +1,14 @@
-# Liturgia
+# Liturgiapp
 
-Aplicación web para rezar la Liturgia de las Horas y seguir la Misa del día en español, con el latín y, en el Nuevo Testamento, el griego. Funciona en el navegador, se instala como aplicación en el teléfono y abre sin conexión lo que ya se ha leído.
+Liturgiapp es una aplicación web para rezar la Liturgia de las Horas y seguir la Misa del día en español, con el latín y, en el Nuevo Testamento, el griego. Funciona en el navegador, se instala como aplicación en el teléfono y abre sin conexión lo que ya se ha leído.
 
 **Página pública:** se publica en Netlify (ver «Despliegue»).
 
 **Autor:** Padre Roberto Funes ([@elpadreroberto](https://github.com/elpadreroberto)).
+
+**Colaboración:** [QTMX](https://github.com/QuiqueTamayoMX).
+
+**Versión:** 1.0.0. El número se muestra en «Acerca de», dentro de Herramientas; al publicar una versión nueva hay que actualizarlo en `extras.js` y `package.json`.
 
 ## Contenido
 

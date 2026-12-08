@@ -24,8 +24,10 @@
 /* Pergamino: filete doble dorado, capitular roja y grano de papel (6 %). */
 :root{--gold:#a9822f;--grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E")}
 :root[data-theme="dark"]{--gold:#8f7640}
-:root[data-theme="light"] body,:root[data-theme="light"] main{background-image:var(--grano)}
+:root[data-theme="light"] body{background-image:var(--grano)}
 .office-panel section~section,#misaContent section~section,#extraPanel section~section{border-top:4px double var(--gold);margin-top:1.6rem}
 .cap-s{float:none!important;font-size:1.55em!important;line-height:1!important;padding:0 .02em 0 0!important}
 .cap{float:left;font-size:3.5em;line-height:.8;padding:.06em .1em 0 0;color:var(--rubric);font-weight:600}
-@media print{:root[data-theme="light"] body,:root[data-theme="light"] main{background-image:none}}
+@media print{:root[data-theme="light"] body{background-image:none}}
+
+.x-about{text-align:center;padding:.2rem 0 .4rem}.x-about img{border-radius:1rem;display:block;margin:0 auto .5rem}.x-about h3{margin:.1rem 0;font-size:1.5rem}.x-about .ver{color:var(--muted);font-size:.95rem;margin:0 0 1rem}.x-about p{margin:.35rem 0;line-height:1.5}.x-about a{color:var(--accent)}.x-about .x-fine{color:var(--muted);font-size:.88rem;margin-top:1rem}

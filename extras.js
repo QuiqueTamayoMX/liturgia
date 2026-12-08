@@ -1,4 +1,5 @@
 (()=>{
+  const APP_VERSION='1.0.0',APP_BUILD='v25';
   const $=(s,r=document)=>r.querySelector(s);
   const el=(tag,attrs={},html='')=>{const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(html)e.innerHTML=html;return e};
   const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
@@ -27,10 +28,16 @@
     const b=el('button',{type:'button',id:'toolsBtn','aria-label':'Buscar, leer en voz alta y recordatorios',title:'Herramientas'},ICON.tools);
     bar.appendChild(b);
     b.addEventListener('click',()=>{
-      const d=dialog('toolsDialog','Herramientas','<div class="x-list"><button type="button" data-t="search">Buscar en los textos</button>'+(speechOK?'<button type="button" data-t="read">Leer en voz alta</button>':'')+'<button type="button" data-t="remind">Recordatorios de oración</button></div>');
-      if(!d.dataset.ready){d.dataset.ready=1;d.addEventListener('click',e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;d.close();({search:openSearch,read:startReading,remind:openReminders})[t]()})}
+      const d=dialog('toolsDialog','Herramientas','<div class="x-list"><button type="button" data-t="search">Buscar en los textos</button>'+(speechOK?'<button type="button" data-t="read">Leer en voz alta</button>':'')+'<button type="button" data-t="remind">Recordatorios de oración</button><button type="button" data-t="about">Acerca de Liturgiapp</button></div>');
+      if(!d.dataset.ready){d.dataset.ready=1;d.addEventListener('click',e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;d.close();({search:openSearch,read:startReading,remind:openReminders,about:openAbout})[t]()})}
       d.showModal();
     });
+  }
+
+  /* Acerca de */
+  function openAbout(){
+    const d=dialog('aboutDialog','Acerca de','<div class="x-about"><img src="icons/icon-192.png" alt="" width="72" height="72"><h3>Liturgiapp</h3><p class="ver">Versión '+APP_VERSION+' · compilación '+APP_BUILD+'</p><p>Laudes, Vísperas, Oficio de lectura y Misa del día, en español, latín y griego.</p><p><strong>Autor</strong><br>Padre Roberto Funes<br><a href="https://github.com/elpadreroberto" target="_blank" rel="noopener">@elpadreroberto</a></p><p><strong>Colaboración</strong><br><a href="https://github.com/QuiqueTamayoMX" target="_blank" rel="noopener">QTMX</a></p><p class="x-fine">Las fuentes de los textos están en «Fuentes y notas de la edición», al final de cada día.</p></div>');
+    d.showModal();
   }
 
   /* 2. Búsqueda */
@@ -141,7 +148,7 @@
     return ['BEGIN:VEVENT','UID:liturgia-'+k+'@'+location.hostname,'DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+ds+'T'+hm,'DTEND:'+ds+'T'+end,'RRULE:FREQ=DAILY','SUMMARY:'+NAMES[k],'DESCRIPTION:Oración de '+NAMES[k]+'. '+location.origin+'/','URL:'+location.origin+'/','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+NAMES[k],'TRIGGER:PT0S','END:VALARM','END:VEVENT'].join('\r\n');
   }
   function download(events){
-    const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Liturgia//ES\r\nCALSCALE:GREGORIAN\r\n'+events.join('\r\n')+'\r\nEND:VCALENDAR\r\n';
+    const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Liturgiapp//ES\r\nCALSCALE:GREGORIAN\r\n'+events.join('\r\n')+'\r\nEND:VCALENDAR\r\n';
     const a=el('a',{href:URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),download:'liturgia-recordatorios.ics'});
     document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
   }

@@ -1,6 +1,6 @@
 {
-  "name": "Laudes, Vísperas, Oficio y Misa",
-  "short_name": "Liturgia",
+  "name": "Liturgiapp",
+  "short_name": "Liturgiapp",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
@@ -8,8 +8,22 @@
   "background_color": "#f3e8cf",
   "theme_color": "#f3e8cf",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
-  ]
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "description": "Laudes, Vísperas, Oficio y Misa del día, en español, latín y griego."
 }

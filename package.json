@@ -1,5 +1,5 @@
 {
-  "name": "liturgia",
+  "name": "liturgiapp",
   "private": true,
   "version": "1.0.0",
   "description": "Liturgia de las Horas y Misa, sitio estático con una función para el contador de visitas.",
