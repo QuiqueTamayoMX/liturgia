@@ -18,3 +18,5 @@ Laudes, Vísperas y Oficio van de noviembre a diciembre de 2026. Diciembre dice 
 Octubre de 2026 sigue en `data/office`, `data/misa` y `data/catena`. El calendario de la página empieza en noviembre, igual que antes.
 
 Mientras llega el archivo se lee «Cargando…». `sw.js` guarda lo ya visto para abrirlo sin red y para que la visita siguiente arranque al momento. El contador de visitas no se consulta al entrar: solo al abrir «Visitas» en la Misa.
+
+Autor: [elpadreroberto](https://github.com/elpadreroberto).
