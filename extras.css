@@ -120,3 +120,5 @@ html .toolbar .reader-controls #menuCollapse{width:2.6rem;height:.85rem;bottom:-
 html .toolbar .reader-controls #menuCollapse svg.mi{width:.8rem;height:.8rem}
 html .toolbar .reader-controls #menuCollapse svg.mi path{stroke-width:3.2}
 html .toolbar .reader-controls #menuCollapse::after{inset:-.6rem -.4rem}
+
+html .toolbar{padding-bottom:1.15rem}
