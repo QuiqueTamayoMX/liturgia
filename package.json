@@ -1,0 +1,9 @@
+{
+  "name": "liturgia",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Liturgia de las Horas y Misa, sitio estático con una función para el contador de visitas.",
+  "author": "Padre Roberto Funes (elpadreroberto)",
+  "scripts": { "indice": "python3 scripts/build-search.py" },
+  "dependencies": { "@netlify/blobs": "^8.1.0" }
+}

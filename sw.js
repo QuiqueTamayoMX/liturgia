@@ -1,6 +1,6 @@
-const CACHE='liturgia2-v21';
+const CACHE='liturgia2-v22';
 self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(['./','./index.html','./app.js','./pwa.js','./manifest.webmanifest','./fonts/fonts.css','./fonts/literata-latin-7bd786.woff2','./fonts/literata-latin-ext-068fa6.woff2','./icons/icon-192.png','./icons/favicon.svg'])));
+  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(['./','./index.html','./app.js','./pwa.js','./extras.js','./extras.css','./manifest.webmanifest','./fonts/fonts.css','./fonts/literata-latin-7bd786.woff2','./fonts/literata-latin-ext-068fa6.woff2','./icons/icon-192.png','./icons/favicon.svg'])));
   self.skipWaiting();
 });
 self.addEventListener('activate',event=>{
