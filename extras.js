@@ -1,5 +1,5 @@
 (()=>{
-  const APP_VERSION='1.0.0',APP_BUILD='v30';
+  const APP_VERSION='1.0.0',APP_BUILD='v31';
   const $=(s,r=document)=>r.querySelector(s);
   const el=(tag,attrs={},html='')=>{const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(html)e.innerHTML=html;return e};
   const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
@@ -41,7 +41,8 @@
     b.addEventListener('click',()=>{
       const d=dialog('toolsDialog','Herramientas','<div class="x-list"><button type="button" data-t="search">'+mi('search')+'Buscar en los textos</button>'+(speechOK?'<button type="button" data-t="read">'+mi('voice')+'Leer en voz alta</button>':'')+'<button type="button" data-t="remind">'+mi('bell')+'Recordatorios de oración</button><button type="button" data-t="about">'+mi('info')+'Acerca de Liturgiapp</button></div>');
       if(!d.dataset.ready){d.dataset.ready=1;d.addEventListener('click',e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;d.close();({search:openSearch,read:startReading,remind:openReminders,about:openAbout})[t]()})}
-      d.showModal();
+      d.addEventListener('close',()=>b.classList.remove('is-on'));
+      d.showModal();b.classList.add('is-on');
     });
   }
 

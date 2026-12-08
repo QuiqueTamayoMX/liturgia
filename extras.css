@@ -68,3 +68,27 @@ svg.mi{width:1.4rem;height:1.4rem;fill:currentColor!important;stroke:none!import
 .fold-toggle[aria-expanded="true"]::after,.normas-toggle[aria-expanded="true"]::after,.misa-fold[aria-expanded="true"]::before{content:""!important;transform:rotate(90deg)}
 .misa-volver::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z'/%3E%3C/svg%3E")}
 .como-usar-mini::after{display:none!important}
+
+/* Color en los iconos: nunca negro. El botón activo se rellena con su propio color. */
+:root{--ic-red:#8a2f26;--ic-gold:#94701f;--ic-green:#3b6b45;--ic-blue:#2f5d8a}
+:root[data-theme="dark"]{--ic-red:#e8a090;--ic-gold:#e3c070;--ic-green:#93c99d;--ic-blue:#93b8e3}
+html .reader-controls #themeToggle{--c:var(--ic-gold)}
+html .reader-controls #fontToggle{--c:var(--ic-blue)}
+html .reader-controls #calendarToggle{--c:var(--ic-red)}
+html .reader-controls #orderToggle{--c:var(--ic-green)}
+html .reader-controls #sizeCycle{--c:var(--ic-gold)}
+html .reader-controls #menuCollapse{--c:var(--ic-blue)}
+html .reader-controls #toolsBtn{--c:var(--ic-red)}
+html #menuRestore{--c:var(--ic-blue)}
+html .reader-controls button,html .menu-restore,html #menuRestore{color:var(--c,var(--ic-red));border-color:color-mix(in srgb,var(--c,var(--ic-red)) 40%,var(--line))}
+html .reader-controls button[aria-pressed="true"],html .reader-controls button[aria-expanded="true"],html .reader-controls button.is-on{background:var(--c);color:var(--paper);border-color:var(--c)}
+html .month-nav,html .more-tab,html .x-close,html .to-top{color:var(--ic-red)}
+.more-tab[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.menu-sample{color:var(--ic-blue)}
+.fold-toggle[aria-expanded="true"]:not(.como-usar-mini),.normas-toggle[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.fold-toggle>svg.mi,.normas-toggle>svg.mi{width:1.25rem;height:1.25rem;color:var(--ic-red)}
+.fold-toggle{gap:.5rem}
+.x-list button svg{color:var(--ic-red)}
+.x-list button[data-t=search] svg{color:var(--ic-blue)}.x-list button[data-t=read] svg{color:var(--ic-green)}.x-list button[data-t=remind] svg{color:var(--ic-gold)}
+.ab-card svg{color:var(--ic-red)}
+html .month-nav[disabled]{color:var(--muted)}
