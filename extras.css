@@ -2,8 +2,9 @@
 .x-dialog::backdrop{background:rgba(12,13,11,.55)}
 .x-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
 .x-head h2{margin:0;font-size:1.25rem}
-.x-close{width:2.75rem;height:2.75rem;border:1px solid var(--line);border-radius:.5rem;background:transparent;color:var(--text);font-size:1.5rem;line-height:1;cursor:pointer}
+.x-close{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1px solid var(--line);border-radius:.5rem;background:transparent;color:var(--text);font-size:1.5rem;line-height:1;cursor:pointer}
 .x-list{display:flex;flex-direction:column;gap:.5rem}
+.x-list button{display:flex;align-items:center;gap:.7rem}.x-list button svg{color:var(--accent)}
 .x-list button,.x-primary{min-height:3rem;padding:.6rem .9rem;border:1px solid var(--line);border-radius:.55rem;background:transparent;color:var(--text);font:600 1rem/1.2 var(--reader-font);text-align:left;cursor:pointer}
 .x-primary{width:100%;text-align:center;background:var(--accent);border-color:var(--accent);color:var(--paper);margin-top:.9rem}
 .x-hint{color:var(--muted);font-size:.95rem;line-height:1.5;margin:.5rem 0}
@@ -55,3 +56,15 @@
 .fold-toggle.como-usar-mini[aria-expanded="true"]{background:var(--accent);color:var(--paper);box-shadow:inset 0 0 0 3px var(--accent),inset 0 0 0 4px color-mix(in srgb,var(--paper) 55%,transparent)}
 .fold-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.fold-toggle.como-usar-mini{transition:none}}
+
+/* Iconos Material en SVG (relleno, no trazo). */
+svg.mi{width:1.4rem;height:1.4rem;fill:currentColor!important;stroke:none!important;flex:none;vertical-align:middle}
+.month-nav svg.mi,.more-tab svg.mi{width:1.5rem;height:1.5rem}
+.menu-sample svg.mi{width:1.1rem;height:1.1rem}
+.to-top svg.mi{width:1.1rem;height:1.1rem;vertical-align:-.2rem}
+.calendar-toggle svg.mi{width:1.4rem;height:1.4rem}
+.fold-toggle::after,.normas-toggle::after,.misa-fold::before,.misa-volver::before{content:""!important;display:inline-block;width:1.2em;height:1.2em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z'/%3E%3C/svg%3E") center/contain no-repeat;font-size:1em!important;transition:transform .15s}
+.misa-fold::before{color:var(--accent)}
+.fold-toggle[aria-expanded="true"]::after,.normas-toggle[aria-expanded="true"]::after,.misa-fold[aria-expanded="true"]::before{content:""!important;transform:rotate(90deg)}
+.misa-volver::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z'/%3E%3C/svg%3E")}
+.como-usar-mini::after{display:none!important}

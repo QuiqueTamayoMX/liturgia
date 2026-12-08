@@ -1,6 +1,8 @@
 # Sitio estático: no hay compilación. Se publica la raíz del repositorio.
 [build]
   publish = "."
+  # Pone la dirección real del sitio en las etiquetas de vista previa (WhatsApp exige URL absoluta).
+  command = "sed -i \"s|__SITE_URL__|${URL%/}|g\" index.html"
 
 [functions]
   directory = "netlify/functions"

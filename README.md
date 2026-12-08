@@ -83,6 +83,10 @@ Contador: `netlify/functions/visitas.mjs` guarda el total y el conteo diario en 
 
 Pasos: en Netlify, «Add new site», importar el repositorio, dejar vacíos el comando de compilación y publicar el directorio `.`. El contador de visitas cuenta en cualquier dominio que no sea `localhost` ni una vista previa de despliegue (nombres con `--`).
 
+### Vista previa al compartir
+
+Al compartir el enlace en WhatsApp u otras apps se muestra una tarjeta con la imagen `icons/og-liturgiapp-v1.jpg` (1200 × 630, 61 KB), título y descripción. Las etiquetas Open Graph de `index.html` usan `__SITE_URL__`, que el comando de compilación de Netlify sustituye por la dirección real del sitio (`$URL`), porque WhatsApp exige una URL absoluta. WhatsApp guarda la tarjeta en caché: si cambias la imagen, cámbiale el nombre (por ejemplo `v2`) y actualiza `index.html`. Para ver el resultado, pega el enlace en un chat contigo mismo.
+
 ## Textos y derechos
 
 Los textos litúrgicos proceden de las ediciones indicadas en «Fuentes y notas de la edición» dentro de la propia aplicación. Este repositorio no incluye una licencia: antes de reutilizar o redistribuir los textos conviene confirmar los derechos de cada edición con el autor.

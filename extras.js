@@ -1,10 +1,21 @@
 (()=>{
-  const APP_VERSION='1.0.0',APP_BUILD='v28';
+  const APP_VERSION='1.0.0',APP_BUILD='v30';
   const $=(s,r=document)=>r.querySelector(s);
   const el=(tag,attrs={},html='')=>{const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(html)e.innerHTML=html;return e};
   const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
   const HOURS={l:['tab-laudes','Laudes'],v:['tab-visperas','Vísperas'],o:['tab-lecturas','Oficio'],m:['tab-misa','Misa']};
-  const ICON={tools:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>'};
+  const MI={
+    tune:'M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z',
+    search:'M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z',
+    voice:'M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z',
+    bell:'M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z',
+    info:'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z',
+    person:'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
+    group:'M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z',
+    close:'M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'
+  };
+  const mi=(n,s)=>'<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"'+(s?' width="'+s+'" height="'+s+'"':'')+'><path d="'+MI[n]+'"/></svg>';
+  const ICON={tools:mi('tune')};
 
   /* Navegación por enlace: #AAAA-MM-DD/hora. La app lee la fecha del hash al arrancar (app.js). */
   const goto=(date,hour)=>{location.hash='#'+date+(hour?'/'+hour:'');location.reload()};
@@ -16,7 +27,7 @@
     let d=document.getElementById(id);
     if(d)return d;
     d=el('dialog',{id,class:'x-dialog','aria-labelledby':id+'T'});
-    d.innerHTML='<div class="x-head"><h2 id="'+id+'T">'+title+'</h2><button type="button" class="x-close" aria-label="Cerrar">×</button></div>'+body;
+    d.innerHTML='<div class="x-head"><h2 id="'+id+'T">'+title+'</h2><button type="button" class="x-close" aria-label="Cerrar">'+mi('close')+'</button></div>'+body;
     d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.x-close'))d.close()});
     document.body.appendChild(d);return d;
   };
@@ -28,19 +39,18 @@
     const b=el('button',{type:'button',id:'toolsBtn','aria-label':'Buscar, leer en voz alta y recordatorios',title:'Herramientas'},ICON.tools);
     bar.appendChild(b);
     b.addEventListener('click',()=>{
-      const d=dialog('toolsDialog','Herramientas','<div class="x-list"><button type="button" data-t="search">Buscar en los textos</button>'+(speechOK?'<button type="button" data-t="read">Leer en voz alta</button>':'')+'<button type="button" data-t="remind">Recordatorios de oración</button><button type="button" data-t="about">Acerca de Liturgiapp</button></div>');
+      const d=dialog('toolsDialog','Herramientas','<div class="x-list"><button type="button" data-t="search">'+mi('search')+'Buscar en los textos</button>'+(speechOK?'<button type="button" data-t="read">'+mi('voice')+'Leer en voz alta</button>':'')+'<button type="button" data-t="remind">'+mi('bell')+'Recordatorios de oración</button><button type="button" data-t="about">'+mi('info')+'Acerca de Liturgiapp</button></div>');
       if(!d.dataset.ready){d.dataset.ready=1;d.addEventListener('click',e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;d.close();({search:openSearch,read:startReading,remind:openReminders,about:openAbout})[t]()})}
       d.showModal();
     });
   }
 
   /* Acerca de */
-  const GH='<svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
   const SRC_GENERAL='<p><strong>Español:</strong> liturgiadelashoras.github.io (Horas).</p><p><strong>Latín:</strong> Liturgia Horarum.</p><p><strong>Griego:</strong> Nestle 1904, solo en el Nuevo Testamento.</p><p><strong>Criterios litúrgicos:</strong> Conferencia del Episcopado Mexicano.</p>';
   function openAbout(){
     const old=document.getElementById('aboutDialog');if(old)old.remove();
     const day=$('#sourcesContent'),dayHtml=day&&day.textContent.trim()?day.innerHTML:'';
-    const d=dialog('aboutDialog','Acerca de','<div class="ab-hero"><button type="button" class="x-close" aria-label="Cerrar">×</button><img src="icons/icon-192.png" alt="" width="96" height="96"><h3>Liturgiapp</h3><span class="ab-ver">Versión '+APP_VERSION+' · compilación '+APP_BUILD+'</span></div><div class="ab-body"><p class="ab-lead">Laudes, Vísperas, Oficio de lectura y Misa del día, en español, latín y griego.</p><a class="ab-card" href="https://github.com/elpadreroberto" target="_blank" rel="noopener">'+GH+'<span><small>Autor</small><strong>Padre Roberto Funes</strong>@elpadreroberto</span></a><a class="ab-card" href="https://github.com/QuiqueTamayoMX" target="_blank" rel="noopener">'+GH+'<span><small>Colaboración</small><strong>QTMX</strong></span></a><details class="ab-src"><summary>Fuentes de los textos</summary><div>'+(dayHtml||SRC_GENERAL)+'</div></details><p class="ab-copy">© 2026 elpadreroberto</p></div>');
+    const d=dialog('aboutDialog','Acerca de','<div class="ab-hero"><button type="button" class="x-close" aria-label="Cerrar">'+mi('close')+'</button><img src="icons/icon-192.png" alt="" width="96" height="96"><h3>Liturgiapp</h3><span class="ab-ver">Versión '+APP_VERSION+' · compilación '+APP_BUILD+'</span></div><div class="ab-body"><p class="ab-lead">Laudes, Vísperas, Oficio de lectura y Misa del día, en español, latín y griego.</p><a class="ab-card" href="https://github.com/elpadreroberto" target="_blank" rel="noopener">'+mi('person')+'<span><small>Autor</small><strong>Padre Roberto Funes</strong>@elpadreroberto</span></a><a class="ab-card" href="https://github.com/QuiqueTamayoMX" target="_blank" rel="noopener">'+mi('group')+'<span><small>Colaboración</small><strong>QTMX</strong></span></a><details class="ab-src"><summary>Fuentes de los textos</summary><div>'+(dayHtml||SRC_GENERAL)+'</div></details><p class="ab-copy">© 2026 elpadreroberto</p></div>');
     d.classList.add('x-about-dialog');d.showModal();
   }
 
