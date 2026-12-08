@@ -85,7 +85,7 @@ Pasos: en Netlify, «Add new site», importar el repositorio, dejar vacíos el c
 
 ### Vista previa al compartir
 
-Al compartir el enlace en WhatsApp u otras apps se muestra una tarjeta con la imagen `icons/og-liturgiapp-v1.jpg` (1200 × 630, 61 KB), título y descripción. Las etiquetas Open Graph de `index.html` usan `__SITE_URL__`, que el comando de compilación de Netlify sustituye por la dirección real del sitio (`$URL`), porque WhatsApp exige una URL absoluta. WhatsApp guarda la tarjeta en caché: si cambias la imagen, cámbiale el nombre (por ejemplo `v2`) y actualiza `index.html`. Para ver el resultado, pega el enlace en un chat contigo mismo.
+Al compartir el enlace en WhatsApp u otras apps se muestra una ficha pequeña con el icono de la app (`icons/icon-512.png`, 512 × 512, cuadrado), título y descripción. Se eligió el icono, y no una tarjeta apaisada, porque WhatsApp a veces degrada las tarjetas grandes a una miniatura recortada; con una imagen cuadrada el resultado es siempre el mismo. Las etiquetas Open Graph de `index.html` usan `__SITE_URL__`, que el comando de compilación de Netlify sustituye por la dirección real del sitio (`$URL`), porque WhatsApp exige una URL absoluta. WhatsApp guarda la ficha en caché por enlace: para ver un cambio, comparte el enlace con un parámetro nuevo (por ejemplo `?v=2`) en un chat contigo mismo.
 
 ## Textos y derechos
 
