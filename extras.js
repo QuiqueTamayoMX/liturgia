@@ -146,3 +146,30 @@
     document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
   }
 })();
+/* Capitular roja al inicio de cada hora y de la Misa. */
+(()=>{
+  const TARGETS=[['#laudesPanel','section .es'],['#visperasPanel','section .es'],['#lecturasPanel','section .es'],['#misaContent','section.misa-reading .es p']];
+  const firstText=n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode())){if(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ¡¿]/.test(t.data)&&!t.parentElement.closest('.dialogue-label,.ant-label,sup'))return t}return null};
+  const apply=root=>{
+    if(!root||root.querySelector('.cap'))return;
+    for(const [sel,inner] of TARGETS){
+      if(sel!=='#'+root.id)continue;
+      const target=[...root.querySelectorAll(inner)].find(e=>!e.querySelector('.dialogue-label,.ant-label'));if(!target)return;
+      const t=firstText(target);if(!t)return;
+      const m=/^(\s*[•·\-–—]*\s*[¡¿"“«]*)([A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/.exec(t.data);if(!m)return;
+      const span=document.createElement('span');span.className='cap'+(target.textContent.trim().length<60?' cap-s':'');span.textContent=m[2];span.setAttribute('aria-hidden','true');
+      const rest=document.createTextNode(t.data.slice(m[0].length));
+      const pre=m[1].replace(/[•·\-–—\s]/g,'');
+      t.parentNode.insertBefore(document.createTextNode(pre),t);t.parentNode.insertBefore(span,t);
+      const sr=document.createElement('span');sr.className='sr-only';sr.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';sr.textContent=m[2];
+      t.parentNode.insertBefore(sr,t);
+      t.replaceWith(rest);return;
+    }
+  };
+  ['laudesPanel','visperasPanel','lecturasPanel','misaContent'].forEach(id=>{
+    const root=document.getElementById(id);if(!root)return;
+    let busy=false;
+    const run=()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{apply(root);busy=false})};
+    new MutationObserver(run).observe(root,{childList:true,subtree:true});run();
+  });
+})();
