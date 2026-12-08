@@ -2,7 +2,7 @@
 
 Aplicación web para rezar la Liturgia de las Horas y seguir la Misa del día en español, con el latín y, en el Nuevo Testamento, el griego. Funciona en el navegador, se instala como aplicación en el teléfono y abre sin conexión lo que ya se ha leído.
 
-**Página pública:** se publica en Netlify (ver «Despliegue»). Versión anterior en GitHub Pages: <https://elpadreroberto.github.io/liturgia2/>
+**Página pública:** se publica en Netlify (ver «Despliegue»).
 
 **Autor:** Padre Roberto Funes ([@elpadreroberto](https://github.com/elpadreroberto)).
 
@@ -10,7 +10,7 @@ Aplicación web para rezar la Liturgia de las Horas y seguir la Misa del día en
 
 | Sección | Cobertura | Notas |
 | --- | --- | --- |
-| Laudes, Vísperas y Oficio | 3 de octubre a 31 de diciembre de 2026 | Himno, antífonas, lectura, responsorio, preces y oración. Latín en las Horas de noviembre y diciembre. |
+| Laudes, Vísperas y Oficio | 3 de octubre a 31 de diciembre de 2026 | Himno, antífonas, lectura, responsorio, preces y oración. Latín en las Horas de noviembre y diciembre. Tercia, Sexta, Nona y Completas por día solo desde el 1 de diciembre. El Oficio de lectura no está en los días 20 y 22 a 31 de octubre. |
 | Misa | Octubre de 2026 a diciembre de 2027 | Lecturas, oraciones, prefacios, plegarias eucarísticas, preces y acción de gracias. Latín de las lecturas del 28 de noviembre de 2026 al 31 de diciembre de 2027 y de las oraciones hasta el 31 de diciembre de 2026. |
 | Catena Aurea | Bajo cada evangelio de la Misa | Comentarios de los Padres, plegados por defecto. |
 | Otros | Rosario, Completas, criterios litúrgicos y normas | Se descargan la primera vez que se abren. |
