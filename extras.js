@@ -1,5 +1,5 @@
 (()=>{
-  const APP_VERSION='1.0.0',APP_BUILD='v32';
+  const APP_VERSION='1.0.0',APP_BUILD='v33';
   const $=(s,r=document)=>r.querySelector(s);
   const el=(tag,attrs={},html='')=>{const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(html)e.innerHTML=html;return e};
   const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
