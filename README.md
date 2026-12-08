@@ -2,7 +2,7 @@
 
 Aplicación web para rezar la Liturgia de las Horas y seguir la Misa del día en español, con el latín y, en el Nuevo Testamento, el griego. Funciona en el navegador, se instala como aplicación en el teléfono y abre sin conexión lo que ya se ha leído.
 
-**Página pública:** <https://elpadreroberto.github.io/liturgia2/>
+**Página pública:** se publica en Netlify (ver «Despliegue»). Versión anterior en GitHub Pages: <https://elpadreroberto.github.io/liturgia2/>
 
 **Autor:** Padre Roberto Funes ([@elpadreroberto](https://github.com/elpadreroberto)).
 
@@ -61,7 +61,16 @@ Después se abre `http://localhost:8000`.
 
 1. Añadir o editar el JSON del día o del mes en la carpeta correspondiente de `data/`.
 2. Si cambia `index.html`, `app.js`, `pwa.js` o los iconos, subir el número de `CACHE` en `sw.js` para que las aplicaciones instaladas reciban la versión nueva.
-3. Publicar en la rama `main`, que sirve la página.
+3. Subir los cambios a la rama `main`; Netlify publica de forma automática.
+
+## Despliegue
+
+El sitio es estático y se publica desde la raíz del repositorio en Netlify, sin comando de compilación (`netlify.toml`). Ese archivo fija:
+
+- **Seguridad:** política de contenido (`Content-Security-Policy`) que solo permite recursos propios, el contador de visitas y el reproductor de YouTube del Rosario, además de `nosniff`, `Referrer-Policy` y `Permissions-Policy`.
+- **Caché:** `sw.js`, `index.html`, `app.js`, `pwa.js` y el manifest se revalidan siempre; las fuentes se guardan un año; los textos de `data/` se revalidan cada 5 minutos.
+
+Pasos: en Netlify, «Add new site», importar el repositorio, dejar vacíos el comando de compilación y publicar el directorio `.`. El contador de visitas cuenta en cualquier dominio que no sea `localhost` ni una vista previa de despliegue (nombres con `--`).
 
 ## Textos y derechos
 
