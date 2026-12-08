@@ -30,4 +30,21 @@
 .cap{float:left;font-size:3.5em;line-height:.8;padding:.06em .1em 0 0;color:var(--rubric);font-weight:600}
 @media print{:root[data-theme="light"] body{background-image:none}}
 
-.x-about{text-align:center;padding:.2rem 0 .4rem}.x-about img{border-radius:1rem;display:block;margin:0 auto .5rem}.x-about h3{margin:.1rem 0;font-size:1.5rem}.x-about .ver{color:var(--muted);font-size:.95rem;margin:0 0 1rem}.x-about p{margin:.35rem 0;line-height:1.5}.x-about a{color:var(--accent)}.x-about .x-fine{color:var(--muted);font-size:.88rem;margin-top:1rem}
+.x-about-dialog{padding:0;overflow:hidden}
+.x-about-dialog .x-head{display:none}
+.ab-hero{position:relative;background:#8a2f26;color:#f8efd9;text-align:center;padding:1.6rem 1rem 1.3rem}
+.ab-hero img{display:block;margin:0 auto .6rem;border-radius:1.3rem;box-shadow:0 8px 24px rgba(0,0,0,.35);width:96px;height:96px}
+.ab-hero h3{margin:0;font-size:1.8rem;letter-spacing:.02em;color:#f8efd9!important;font-weight:600}
+.ab-ver{display:inline-block;margin-top:.5rem;padding:.15rem .7rem;border:1px solid rgba(248,239,217,.5);border-radius:999px;font-size:.85rem}
+.ab-hero .x-close{position:absolute;top:.5rem;right:.5rem;color:#f8efd9;border-color:rgba(248,239,217,.45)}
+.ab-body{padding:1rem 1.1rem 1.2rem;overflow:auto;max-height:56vh}
+.ab-lead{margin:0 0 1rem;text-align:center;line-height:1.5;color:var(--muted)}
+.ab-card{display:flex;align-items:center;gap:.8rem;padding:.7rem .8rem;margin-bottom:.6rem;border:1px solid var(--line);border-radius:.7rem;background:var(--bg);color:var(--text);text-decoration:none;min-height:2.75rem}
+.ab-card svg{flex:none;color:var(--accent)}
+.ab-card small{display:block;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+.ab-card strong{display:block;font-size:1.05rem}.ab-card span{line-height:1.35}
+.ab-src{margin-top:.8rem;border-top:4px double var(--gold);padding-top:.7rem}
+.ab-src summary{cursor:pointer;font-weight:600;min-height:2.75rem;display:flex;align-items:center}
+.ab-src div{font-size:.92rem;line-height:1.5;color:var(--muted)}
+.ab-src p{margin:.4rem 0}
+.ab-copy{margin:1rem 0 0;text-align:center;font-size:.72rem;font-style:italic;color:var(--muted);opacity:.6}
