@@ -1,4 +1,6 @@
 (()=>{
+  /* Migra las claves guardadas con el nombre anterior para no perder avisos ni preferencias. */
+  try{[['liturgia2-visita-dia','liturgiapp-visita-dia'],['liturgia-instalar','liturgiapp-instalar'],['liturgia-recordatorios','liturgiapp-recordatorios']].forEach(([o,n])=>{const v=localStorage.getItem(o);if(v!==null){if(localStorage.getItem(n)===null)localStorage.setItem(n,v);localStorage.removeItem(o)}})}catch(e){}
   const $=s=>document.querySelector(s);
   const pad=n=>String(n).padStart(2,'0');
   const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -36,7 +38,7 @@
   addEventListener('load',()=>{(window.requestIdleCallback||(f=>setTimeout(f,4000)))(prefetch,{timeout:8000})});
 
   /* 3. Invitación a instalar en Android (Chrome dispara beforeinstallprompt). */
-  const KEY='liturgia-instalar';
+  const KEY='liturgiapp-instalar';
   const standalone=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
   const rest=()=>{try{return Date.now()<Number(localStorage.getItem(KEY)||0)}catch(e){return false}};
   const snooze=days=>{try{localStorage.setItem(KEY,String(Date.now()+days*864e5))}catch(e){}};

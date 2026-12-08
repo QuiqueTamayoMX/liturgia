@@ -1,5 +1,5 @@
 (()=>{
-  const APP_VERSION='1.0.0',APP_BUILD='v25';
+  const APP_VERSION='1.0.0',APP_BUILD='v26';
   const $=(s,r=document)=>r.querySelector(s);
   const el=(tag,attrs={},html='')=>{const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(html)e.innerHTML=html;return e};
   const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
@@ -121,7 +121,7 @@
   addEventListener('pagehide',()=>speechSynthesis&&speechSynthesis.cancel());
 
   /* 4. Recordatorios: archivo de calendario (.ics) con alarma diaria. Funciona sin servidor ni permisos. */
-  const KEY='liturgia-recordatorios';
+  const KEY='liturgiapp-recordatorios';
   const defaults={l:{on:true,t:'07:00'},v:{on:true,t:'18:00'},c:{on:false,t:'21:00'}};
   const NAMES={l:'Laudes',v:'Vísperas',c:'Completas'};
   const load=()=>{try{return Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return defaults}};
@@ -145,11 +145,11 @@
   function vevent(k,t){
     const n=new Date(),ds=''+n.getFullYear()+pad(n.getMonth()+1)+pad(n.getDate()),hm=t.replace(':','')+'00';
     const [h,mi]=t.split(':').map(Number),end=pad(Math.floor((h*60+mi+15)/60)%24)+pad((mi+15)%60)+'00';
-    return ['BEGIN:VEVENT','UID:liturgia-'+k+'@'+location.hostname,'DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+ds+'T'+hm,'DTEND:'+ds+'T'+end,'RRULE:FREQ=DAILY','SUMMARY:'+NAMES[k],'DESCRIPTION:Oración de '+NAMES[k]+'. '+location.origin+'/','URL:'+location.origin+'/','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+NAMES[k],'TRIGGER:PT0S','END:VALARM','END:VEVENT'].join('\r\n');
+    return ['BEGIN:VEVENT','UID:liturgiapp-'+k+'@'+location.hostname,'DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+ds+'T'+hm,'DTEND:'+ds+'T'+end,'RRULE:FREQ=DAILY','SUMMARY:'+NAMES[k],'DESCRIPTION:Oración de '+NAMES[k]+'. '+location.origin+'/','URL:'+location.origin+'/','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+NAMES[k],'TRIGGER:PT0S','END:VALARM','END:VEVENT'].join('\r\n');
   }
   function download(events){
     const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Liturgiapp//ES\r\nCALSCALE:GREGORIAN\r\n'+events.join('\r\n')+'\r\nEND:VCALENDAR\r\n';
-    const a=el('a',{href:URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),download:'liturgia-recordatorios.ics'});
+    const a=el('a',{href:URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),download:'liturgiapp-recordatorios.ics'});
     document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
   }
 })();
